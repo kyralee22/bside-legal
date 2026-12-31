@@ -46,7 +46,7 @@ saw. We will look at it and remove anything that breaks the rules.
 ## Privacy
 
 What we collect and who it goes to is written out in full in our
-[Privacy Policy](https://kyralee22.github.io/bside-legal/).
+[Privacy Policy](https://bsideapp.org/privacy).
 
 ## Accessibility and feedback
 

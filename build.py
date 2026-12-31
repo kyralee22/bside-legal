@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Regenerate the published HTML from the Markdown sources.
+"""Regenerate the published HTML.
 
-    privacy.md -> index.html          (https://kyralee22.github.io/bside-legal/)
     support.md -> support/index.html  (https://kyralee22.github.io/bside-legal/support/)
-    terms.md   -> terms/index.html    (https://kyralee22.github.io/bside-legal/terms/)
+    index.html and terms/index.html redirect to bsideapp.org. Released app
+    versions still open these addresses, so the pages must stay online.
 
-Run after editing either source, then commit everything it writes:
+The policy and terms are edited in the BsideApp repo, under website/legal/.
+Run after editing support.md, then commit everything it writes:
 
     pip3 install --user markdown
     python3 build.py && git commit -am "Update legal pages" && git push
@@ -17,25 +18,11 @@ HERE = pathlib.Path(__file__).parent
 
 PAGES = [
     {
-        "src": "privacy.md",
-        "out": "index.html",
-        "title": "Privacy Policy",
-        "heading": "Privacy Policy",
-        "description": "How the BSIDE concert-logging app collects, uses, and shares your information.",
-    },
-    {
         "src": "support.md",
         "out": "support/index.html",
         "title": "Support",
         "heading": "Support",
         "description": "Help, contact, and answers to common questions about the BSIDE concert-logging app.",
-    },
-    {
-        "src": "terms.md",
-        "out": "terms/index.html",
-        "title": "Terms of Use",
-        "heading": "Terms of Use",
-        "description": "The rules for using the BSIDE concert-logging app, including its zero-tolerance content policy.",
     },
 ]
 
@@ -132,3 +119,25 @@ for spec in PAGES:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
     print(f"{spec['out']} regenerated ({len(page)} bytes)")
+
+REDIRECTS = {
+    "index.html": ("Privacy Policy", "https://bsideapp.org/privacy"),
+    "terms/index.html": ("Terms of Use", "https://bsideapp.org/terms"),
+}
+
+for out, (name, url) in REDIRECTS.items():
+    (HERE / out).write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name} — BSIDE</title>
+<link rel="canonical" href="{url}">
+<meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body>
+<p>The BSIDE {name} has moved to <a href="{url}">{url}</a>.</p>
+</body>
+</html>
+""")
+    print(f"{out} redirects to {url}")
