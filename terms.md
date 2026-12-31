@@ -1,6 +1,6 @@
 # Terms of Use
 
-**Effective date: September 24, 2026**
+**Effective date: December 31, 2026**
 
 Welcome to BSIDE ("the App"). By creating an account or using the App you agree to these Terms of
 Use. If you do not agree, do not use the App.
@@ -18,8 +18,9 @@ for all activity that occurs under your account.
 ## 3. User-Generated Content
 
 You may post concert logs, photos, comments, and other content ("User Content"). You retain
-ownership of your User Content but grant BSIDE a worldwide, royalty-free license to display it
-within the App.
+ownership of your User Content but grant BSIDE a worldwide, royalty-free license to host, store, and
+display it within the App and on our website, [bsideapp.org](https://bsideapp.org). Our
+[Privacy Policy](https://kyralee22.github.io/bside-legal/) explains what appears on the website and how to have it removed.
 
 ## 4. Zero-Tolerance Policy for Objectionable Content
 

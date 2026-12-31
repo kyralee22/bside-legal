@@ -14,10 +14,29 @@ If anything here is unclear, email **bsideworkapp@gmail.com**.
 
 ## Information you give us
 
-**Account information.** To create an account you provide an email address, a password, and a
-username. That is the entire signup form — we do not ask for your real name, date of birth, phone
-number, or gender. Passwords are handled by our authentication provider (Supabase) and are stored
+**Account information.** To create an account you provide a username, a password, and an email
+address or phone number. If you sign up with an email address, the phone number is optional. We do not
+ask for your real name, date of birth, or gender. Passwords are handled by our authentication provider (Supabase) and are stored
 as salted hashes; we never see or store your plain-text password.
+
+**Phone number (optional if you use an email address).** You can add your number when you sign up or
+later. We use it to let you sign in with it, and to help people who already have your number in their
+contacts find you on BSIDE. Your number is not shown on your profile. However, someone who has it and
+uses contact matching can see which BSIDE account it belongs to, and people who searched for it before
+may be notified when you join.
+
+**Contacts (optional).** If you tap **Find Contacts** and allow access, the app reads the phone numbers
+in your contacts to look for people already on BSIDE. It does not use your contacts' names, emails, or
+other details.
+
+- Each number is turned into a scrambled code (a SHA-256 hash) on your phone, and only the codes are
+  sent to our server. A hash hides the number from casual view, but it is not anonymous: someone with
+  access to it could work out the number.
+- We save the codes with your account, including those for people who are not on BSIDE, so we can tell
+  you if one of them joins later.
+- They are deleted when you delete your account. To have them, or your phone number, removed sooner,
+  email **bsideworkapp@gmail.com**. Turning off access in iOS Settings stops future matching but does
+  not delete codes already saved.
 
 **Profile information.** Optionally: a display name, a short bio, and a profile picture.
 
@@ -60,7 +79,7 @@ request path) as part of operating the service.
 **What we deliberately do not collect.** BSIDE contains no analytics SDK, no advertising SDK, and
 no third-party tracking or attribution libraries of any kind. We do not use the Advertising
 Identifier, we do not ask for App Tracking Transparency permission, and we never request access to
-your contacts, calendar, microphone, health data, or music library.
+your calendar, microphone, health data, or music library.
 
 ## AI-assisted search
 
@@ -153,6 +172,16 @@ feature you asked for. We do not sell it, use it for advertising, or use it to t
 person at BSIDE reads it unless you give us permission for specific messages, it is needed for
 security, or the law requires it.
 
+## Setlist.fm import (optional)
+
+If you choose to import from Setlist.fm, you type in your Setlist.fm username. Our server sends that
+**username** to Setlist.fm to get the list of shows you have marked as attended there. We do not ask
+for your Setlist.fm password, and we do not send Setlist.fm your BSIDE username or email address.
+
+We do not save your Setlist.fm username to our database. The shows we find are listed for you to
+review, and nothing is added to your profile until you log it. If a show is missing from BSIDE's
+shared catalogue, we add its artist, venue, and date, without saying who it came from.
+
 ## What we do NOT do
 
 - We do **not** sell your personal information.
@@ -174,6 +203,16 @@ BSIDE is a social app, so some information is visible to others by design:
 **Please treat everything you post as public.** BSIDE does not currently offer a private-profile
 mode; if we add one, we will update this policy.
 
+**Our public website.** Shows you log and rate can also appear on
+[bsideapp.org](https://bsideapp.org/shows), which anyone can visit without an account and which search
+engines can list. A log there can show the artist, venue, date, your rating, and your best song. It can
+also show your written note, but only after we have reviewed and approved it. We do not publish your
+username, name, or profile picture there: each log is credited to "A Bside fan," with a number showing
+which of that person's logs it is. Someone who knows which shows you went to might still recognize
+yours. If you delete a log, it is removed the next time the website is updated, although search engines
+may keep a copy for longer. To have a log taken off the website while keeping it in the app, email
+**bsideworkapp@gmail.com**.
+
 **Images are publicly accessible.** Profile pictures and concert photos are stored in public
 storage buckets, which means anyone with the direct image URL can open it. Do not upload images you
 would not be comfortable being publicly accessible.
@@ -184,17 +223,19 @@ We use a small number of service providers to run the app. They process data on 
 
 | Provider | What they receive | Why |
 |---|---|---|
-| **Supabase** | Account credentials, profile, logs, photos | Hosting, authentication, database, file storage |
+| **Supabase** | Account credentials, phone number, scrambled contact numbers, profile, logs, photos | Hosting, authentication, database, file storage |
 | **OpenRouter** (and the model provider it routes to, currently **OpenAI**) | The text of a search sentence, with no identifying information | Extracting artist / venue / date from what you typed |
 | **OpenRouter** (and the model provider it routes to, currently **OpenAI** or **Microsoft Azure**) | Sender, subject, date, and preview snippet of matching ticket emails | Only if you connect Gmail: finding the concerts in them |
 | **Google** | An authorization request and searches of your Gmail | Only if you connect Gmail |
 | **Spotify** | A one-time authorization request | Only if you connect Spotify |
+| **Setlist.fm** | The Setlist.fm username you type in | Only if you import from Setlist.fm |
 | **Ticketmaster** | Coordinates rounded to roughly a one-kilometer grid | To return concerts near you |
 | **Apple** | Purchase and download data | App Store distribution |
 
 Our catalogue of artists, venues, and past shows is compiled in advance from public music
 databases such as Setlist.fm and MusicBrainz. That happens on our own servers, before you ever
-search — your searches are not sent to those services.
+search — your searches are not sent to those services. The one exception is the optional Setlist.fm
+import described above, which sends them the username you enter.
 
 We may also disclose information if required by law, or to protect the rights, safety, or property
 of BSIDE or its users.
@@ -204,9 +245,16 @@ of BSIDE or its users.
 We keep your information for as long as your account exists.
 
 You can delete your account at any time from **Profile → Settings → Delete Account**. Deleting your
-account removes your profile, your logs, your lists, your Spotify top artists, and your uploaded
-images. Some content may remain briefly in backups before being overwritten. Aggregated statistics
-that cannot identify you may be retained.
+account removes your profile, your phone number, your saved contact codes, your logs, your lists, and
+your Spotify top artists. It also deletes the profile pictures and concert photos you uploaded from our
+storage. Cached copies of an image may stay reachable for a short time afterward.
+
+Older versions of the app may not delete your uploaded photos. Please update BSIDE before deleting your
+account, or email **bsideworkapp@gmail.com** and we will delete them for you.
+
+Some content may remain briefly in backups before being overwritten. Aggregated statistics that cannot
+identify you may be retained. A backup we made during a security update in December 2026 may still hold
+some phone numbers. Email us if you want us to check for yours and delete it.
 
 ## Security
 
@@ -231,7 +279,7 @@ Spotify, and delete your account. For anything else, email us at **bsideworkapp@
 will respond within 30 days.
 
 If you are in the EEA or UK, our legal bases for processing are: performing our contract with you
-(operating your account), your consent (location, Spotify, Gmail, camera), and our legitimate interests
+(operating your account), your consent (location, contacts, Spotify, Gmail, Setlist.fm, camera), and our legitimate interests
 (keeping the service secure and functional).
 
 California residents: we do not sell or share personal information as those terms are defined by
