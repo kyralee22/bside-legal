@@ -51,7 +51,7 @@
   <header>
     <p class="brand">BSIDE</p>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: September 20, 2026</p>
+    <p class="updated">Last updated: December 31, 2026</p>
   </header>
   <main>
 <p>BSIDE is an app for logging the concerts and festivals you go to. This policy explains what
@@ -133,6 +133,49 @@ listens to X."</p>
 <p>You can disconnect Spotify at any time from your profile, which deletes the stored artists, and
 revoke BSIDE's access directly at
 <a href="https://www.spotify.com/account/apps">spotify.com/account/apps</a>.</p>
+<h2>Gmail (optional)</h2>
+<p>If you choose to connect Gmail, BSIDE searches your mailbox for concert ticket emails so you can log
+past shows without entering each one by hand. Nothing in your Gmail is accessed unless you tap
+<strong>Connect Gmail</strong> and approve it on Google's own sign-in page. We never see your Google password.</p>
+<p><strong>The permission.</strong> BSIDE requests one Gmail permission: read-only access (<code>gmail.readonly</code>). Google
+does not offer a "ticket emails only" version, so its consent screen describes access to your whole
+mailbox. BSIDE cannot send, change, or delete your email.</p>
+<p><strong>What we read.</strong> Each time you run an import, our server searches for order and ticket emails that
+appear to come from Ticketmaster, AXS, DICE, Eventbrite, SeatGeek, StubHub, Live Nation, and Gametime.
+For up to 100 matching emails, we retrieve the <strong>sender, subject line, date, and the short preview
+snippet</strong> Gmail generates. We do not retrieve full message bodies or attachments. Because this is a
+search, some results may not be concerts, such as a sports ticket or a ticket seller's newsletter.</p>
+<p><strong>How AI is used.</strong> The sender, subject, date, and snippet of those emails are sent to OpenRouter,
+which passes them to an AI model (currently an OpenAI model, run by OpenAI or Microsoft Azure) to pick
+out the artist, venue, city, and event date. We instruct OpenRouter to use only providers that do not
+train AI models on this data. We do not add your BSIDE username, email address, or account ID.
+However, a subject line or snippet can itself contain personal details, such as your name or an order
+number, and we do not remove those first. By connecting Gmail and running an import, you are asking us
+to share this information for that purpose.</p>
+<p><strong>What we keep.</strong></p>
+<ul>
+<li>We do not save the emails, subject lines, or snippets to our database.</li>
+<li>The concerts we find are shown to you to review. Nothing is added to your profile until you log it.
+  Once you do, it is treated like any other log, including being visible to other people.</li>
+<li>If a concert we find is missing from BSIDE's shared catalogue, we add the artist, venue, and date to
+  it, even if you don't log the show. That entry does not say who it came from, and it stays if you
+  later delete your account.</li>
+<li>If something goes wrong during an import, our server's error logs may include concert details taken
+  from your emails, such as an artist, venue, and date.</li>
+<li>We use Google's temporary access token to run the import, and do not save it on your phone or in our
+  database. We do not check your Gmail in the background.</li>
+</ul>
+<p><strong>Disconnecting.</strong> Google may keep BSIDE listed as a connected app after an import. You can remove its
+access at any time at <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>.
+You can delete imported shows like any other log. To ask us to delete anything else that came from
+your Gmail, email <strong>bsideworkapp@gmail.com</strong>.</p>
+<p><strong>Our commitments for Google data.</strong> BSIDE's use and transfer of information received from Google APIs
+will adhere to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+including the Limited Use requirements. In particular, we use Gmail data only to provide the import
+feature you asked for. We do not sell it, use it for advertising, or use it to train AI models. No
+person at BSIDE reads it unless you give us permission for specific messages, it is needed for
+security, or the law requires it.</p>
 <h2>What we do NOT do</h2>
 <ul>
 <li>We do <strong>not</strong> sell your personal information.</li>
@@ -175,6 +218,16 @@ would not be comfortable being publicly accessible.</p>
 <td><strong>OpenRouter</strong> (and the model provider it routes to, currently <strong>OpenAI</strong>)</td>
 <td>The text of a search sentence, with no identifying information</td>
 <td>Extracting artist / venue / date from what you typed</td>
+</tr>
+<tr>
+<td><strong>OpenRouter</strong> (and the model provider it routes to, currently <strong>OpenAI</strong> or <strong>Microsoft Azure</strong>)</td>
+<td>Sender, subject, date, and preview snippet of matching ticket emails</td>
+<td>Only if you connect Gmail: finding the concerts in them</td>
+</tr>
+<tr>
+<td><strong>Google</strong></td>
+<td>An authorization request and searches of your Gmail</td>
+<td>Only if you connect Gmail</td>
 </tr>
 <tr>
 <td><strong>Spotify</strong></td>
@@ -221,7 +274,7 @@ directly in the app — you can edit your profile, edit or delete individual log
 Spotify, and delete your account. For anything else, email us at <strong>bsideworkapp@gmail.com</strong> and we
 will respond within 30 days.</p>
 <p>If you are in the EEA or UK, our legal bases for processing are: performing our contract with you
-(operating your account), your consent (location, Spotify, camera), and our legitimate interests
+(operating your account), your consent (location, Spotify, Gmail, camera), and our legitimate interests
 (keeping the service secure and functional).</p>
 <p>California residents: we do not sell or share personal information as those terms are defined by
 the CCPA/CPRA.</p>
